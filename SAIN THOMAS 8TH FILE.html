@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint Thomas English Medium High School</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0a08;
+  --deep: #141210;
+  --rich-black: #1a1714;
+  --burgundy: #6b1a1a;
+  --crimson: #8b2020;
+  --ruby: #a52828;
+  --gold: #c9933a;
+  --gold-light: #e8b96a;
+  --gold-pale: #f5e6c8;
+  --gold-dim: #a07830;
+  --parchment: #faf6ef;
+  --parchment-dark: #f0e8d8;
+  --stone: #e8e0d5;
+  --mist: #d8cfc5;
+  --ash: #9a9080;
+  --white: #ffffff;
+  --shadow-deep: 0 20px 60px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.2);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; background: var(--parchment); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+
+/* TICKER */
+.announcement-bar { background: var(--ink); border-bottom: 1px solid rgba(201,147,58,0.4); padding: 9px 0; overflow: hidden; position: relative; }
+.announcement-bar::before, .announcement-bar::after { content:''; position:absolute; top:0; bottom:0; width:80px; z-index:2; }
+.announcement-bar::before { left:0; background:linear-gradient(90deg,var(--ink),transparent); }
+.announcement-bar::after { right:0; background:linear-gradient(-90deg,var(--ink),transparent); }
+.ticker-track { display:flex; width:max-content; animation:scroll-ticker 22s linear infinite; }
+.ticker-track span { font-family:'Montserrat',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold-light); padding:0 56px; white-space:nowrap; }
+@keyframes scroll-ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* HEADER */
+header { background: var(--ink); position:relative; overflow:hidden; }
+.header-bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(139,32,32,0.35) 0%, transparent 65%), radial-gradient(ellipse 40% 80% at 10% 50%, rgba(201,147,58,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 80% at 90% 50%, rgba(201,147,58,0.08) 0%, transparent 60%); }
+.header-rule { height:3px; background:linear-gradient(90deg,transparent 0%,var(--gold-dim) 20%,var(--gold-light) 50%,var(--gold-dim) 80%,transparent 100%); }
+.header-inner { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:52px 32px 48px; }
+.crest-wrap { width:84px; height:84px; border:2px solid rgba(201,147,58,0.5); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:20px; background:radial-gradient(circle,rgba(139,32,32,0.3) 0%,transparent 70%); box-shadow:0 0 32px rgba(201,147,58,0.2),inset 0 0 24px rgba(0,0,0,0.3); position:relative; animation:crest-glow 4s ease-in-out infinite alternate; }
+@keyframes crest-glow { from{box-shadow:0 0 24px rgba(201,147,58,0.15),inset 0 0 16px rgba(0,0,0,0.3)} to{box-shadow:0 0 48px rgba(201,147,58,0.35),inset 0 0 24px rgba(0,0,0,0.2)} }
+.crest-wrap::before { content:''; position:absolute; inset:6px; border:1px solid rgba(201,147,58,0.25); border-radius:50%; }
+.crest-symbol { font-size:38px; color:var(--gold-light); filter:drop-shadow(0 0 8px rgba(201,147,58,0.6)); }
+.school-name-main { font-family:'Playfair Display',serif; font-size:clamp(20px,3.5vw,40px); font-weight:700; color:var(--white); letter-spacing:3px; text-align:center; line-height:1.15; text-shadow:0 2px 20px rgba(0,0,0,0.5); }
+.school-name-main em { color:var(--gold-light); font-style:normal; }
+.header-ornament { display:flex; align-items:center; gap:16px; margin:18px 0 14px; width:100%; max-width:500px; }
+.ornament-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(201,147,58,0.6)); }
+.ornament-line.r { background:linear-gradient(90deg,rgba(201,147,58,0.6),transparent); }
+.ornament-diamond { color:var(--gold); font-size:10px; letter-spacing:8px; }
+.school-tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(12px,1.8vw,17px); font-weight:300; font-style:italic; color:rgba(232,185,106,0.85); letter-spacing:2px; text-align:center; }
+.school-meta { margin-top:16px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,0.4); }
+.header-bottom-rule { height:1px; background:linear-gradient(90deg,transparent 0%,rgba(201,147,58,0.4) 30%,rgba(201,147,58,0.8) 50%,rgba(201,147,58,0.4) 70%,transparent 100%); }
+
+/* NAV */
+nav { background:var(--rich-black); border-bottom:1px solid rgba(201,147,58,0.2); position:sticky; top:0; z-index:200; box-shadow:0 4px 24px rgba(0,0,0,0.5); }
+.nav-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:center; flex-wrap:wrap; }
+nav a { display:flex; align-items:center; gap:7px; padding:16px 20px; color:rgba(255,255,255,0.55); text-decoration:none; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; transition:all 0.3s; border-bottom:2px solid transparent; }
+nav a .ni { font-size:13px; opacity:0.7; transition:opacity 0.3s; }
+nav a:hover { color:var(--gold-light); border-bottom-color:rgba(201,147,58,0.4); }
+nav a:hover .ni { opacity:1; }
+nav a.active { color:var(--gold-light); border-bottom-color:var(--gold); background:rgba(201,147,58,0.06); }
+nav a.active .ni { opacity:1; }
+
+/* LAYOUT */
+.page-wrap { max-width:1100px; margin:0 auto; padding:56px 28px 80px; min-height:60vh; }
+.section { display:none; animation:reveal 0.5s cubic-bezier(0.4,0,0.2,1); }
+.section.active { display:block; }
+@keyframes reveal { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION HEADING */
+.sec-header { margin-bottom:40px; }
+.sec-eyebrow { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:12px; }
+.sec-eyebrow::after { content:''; flex:1; max-width:60px; height:1px; background:var(--gold); opacity:0.5; }
+.sec-title { font-family:'Playfair Display',serif; font-size:clamp(26px,3.5vw,44px); font-weight:700; color:var(--ink); line-height:1.15; letter-spacing:-0.5px; }
+.sec-title em { color:var(--burgundy); font-style:normal; }
+.sec-subtitle { margin-top:12px; font-size:18px; color:var(--ash); font-style:italic; font-weight:300; }
+.rule-gold { width:64px; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-dim)); margin-top:18px; border-radius:2px; }
+
+/* HERO */
+.hero-panel { background:var(--ink); border-radius:12px; padding:56px 52px; position:relative; overflow:hidden; margin-bottom:48px; border:1px solid rgba(201,147,58,0.2); box-shadow:var(--shadow-deep); }
+.hero-panel::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 70% 70% at 100% 0%,rgba(139,32,32,0.4) 0%,transparent 60%), radial-gradient(ellipse 50% 50% at 0% 100%,rgba(201,147,58,0.1) 0%,transparent 60%); }
+.hero-deco { position:absolute; right:40px; top:40px; font-size:120px; opacity:0.04; color:var(--gold); font-family:'Playfair Display',serif; font-style:italic; line-height:1; pointer-events:none; }
+.hero-content { position:relative; z-index:1; }
+.hero-content .eyebrow { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+.hero-content .eyebrow::before { content:''; width:24px; height:1px; background:var(--gold); }
+.hero-content h2 { font-family:'Playfair Display',serif; font-size:clamp(22px,3vw,38px); font-weight:700; color:var(--white); line-height:1.25; margin-bottom:18px; }
+.hero-content p { font-size:18px; color:rgba(255,255,255,0.6); line-height:1.8; max-width:560px; font-weight:300; }
+.hero-content .motto { margin-top:28px; padding-top:24px; border-top:1px solid rgba(201,147,58,0.2); font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:var(--gold-light); }
+
+/* HOUSES */
+.houses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+.house-tile { border-radius:10px; padding:28px 26px; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.12); transition:transform 0.3s,box-shadow 0.3s; cursor:default; }
+.house-tile:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,0.25); }
+.house-tile.g { background:linear-gradient(135deg,#7a5a12 0%,#c9933a 100%); }
+.house-tile.gr { background:linear-gradient(135deg,#0f3d1a 0%,#1e7a34 100%); }
+.house-tile.bl { background:linear-gradient(135deg,#0f2a5a 0%,#1a5cbf 100%); }
+.house-tile.re { background:linear-gradient(135deg,#5a0f0f 0%,#8b2020 100%); }
+.tile-badge { display:inline-flex; align-items:center; gap:6px; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.7); background:rgba(255,255,255,0.1); padding:4px 10px; border-radius:20px; margin-bottom:14px; }
+.tile-names { color:var(--white); font-size:17px; line-height:2; }
+.tile-role { margin-top:10px; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+
+/* TIMELINE */
+.tl-item { display:flex; gap:28px; padding:28px 0; border-bottom:1px solid var(--stone); }
+.tl-item:last-child { border-bottom:none; }
+.tl-left { flex-shrink:0; width:140px; text-align:right; padding-top:3px; }
+.tl-date { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold-dim); }
+.tl-dot-col { flex-shrink:0; display:flex; flex-direction:column; align-items:center; padding-top:6px; }
+.tl-dot { width:12px; height:12px; background:var(--gold); border-radius:50%; border:2px solid var(--parchment); box-shadow:0 0 0 2px var(--gold-dim); flex-shrink:0; }
+.tl-line { flex:1; width:1px; background:linear-gradient(180deg,var(--gold-dim),transparent); margin-top:4px; min-height:40px; }
+.tl-right { flex:1; }
+.tl-event { font-size:19px; font-weight:500; color:var(--ink); line-height:1.4; margin-bottom:4px; }
+.tl-desc { font-size:15px; color:var(--ash); font-style:italic; font-weight:300; line-height:1.6; }
+
+/* ABOUT */
+.about-layout { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:8px; }
+@media(max-width:720px){.about-layout{grid-template-columns:1fr}}
+.about-featured { grid-column:1/-1; background:var(--ink); border-radius:10px; padding:36px 40px; display:flex; align-items:center; gap:32px; border:1px solid rgba(201,147,58,0.2); box-shadow:var(--shadow-deep); flex-wrap:wrap; }
+.feat-icon { width:72px; height:72px; flex-shrink:0; background:rgba(201,147,58,0.1); border:1px solid rgba(201,147,58,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; }
+.feat-text h4 { font-family:'Playfair Display',serif; font-size:22px; color:var(--white); margin-bottom:8px; }
+.feat-text p { font-size:16px; color:rgba(255,255,255,0.55); line-height:1.7; font-weight:300; }
+.about-card { background:var(--white); border-radius:10px; border:1px solid var(--stone); overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.06); }
+.about-card-head { background:var(--ink); padding:20px 28px; display:flex; align-items:center; gap:12px; }
+.about-card-head .ico { font-size:20px; }
+.about-card-head h3 { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); }
+.about-card-body { padding:24px 28px; }
+.arow { padding:13px 0; border-bottom:1px solid var(--stone); display:grid; grid-template-columns:120px 1fr; gap:12px; }
+.arow:last-child { border-bottom:none; }
+.arow-lbl { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--ash); padding-top:2px; }
+.arow-val { font-size:16px; color:var(--ink); line-height:1.5; }
+
+/* LOGIN */
+.login-outer { display:flex; justify-content:center; margin-top:8px; }
+.login-card { width:100%; max-width:520px; background:var(--white); border-radius:12px; overflow:hidden; box-shadow:0 12px 48px rgba(0,0,0,0.14); border:1px solid var(--stone); }
+.login-head { background:var(--ink); padding:32px 40px 28px; text-align:center; border-bottom:1px solid rgba(201,147,58,0.2); }
+.login-head .crest { font-size:32px; margin-bottom:10px; filter:drop-shadow(0 0 8px rgba(201,147,58,0.5)); }
+.login-head h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--white); margin-bottom:4px; }
+.login-head p { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:rgba(201,147,58,0.7); }
+.login-body { padding:36px 40px; }
+.fgrp { margin-bottom:22px; }
+.fgrp label { display:block; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ash); margin-bottom:9px; }
+.fgrp select { width:100%; padding:13px 18px; border:1.5px solid var(--stone); border-radius:6px; background:var(--parchment); font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--ink); cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23c9933a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; transition:border-color 0.25s,box-shadow 0.25s; }
+.fgrp select:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,147,58,0.12); }
+.btn-login { width:100%; padding:15px; background:linear-gradient(135deg,var(--burgundy) 0%,var(--ruby) 60%,var(--crimson) 100%); color:var(--gold-pale); border:none; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; cursor:pointer; transition:all 0.3s; box-shadow:0 4px 16px rgba(139,32,32,0.4); margin-top:6px; }
+.btn-login:hover { background:linear-gradient(135deg,var(--crimson) 0%,#c02828 100%); box-shadow:0 8px 24px rgba(139,32,32,0.5); transform:translateY(-1px); }
+
+/* DASHBOARD */
+.dashboard { display:none; margin-top:36px; }
+.dashboard.show { display:block; animation:reveal 0.5s cubic-bezier(0.4,0,0.2,1); }
+.dash-banner { background:var(--ink); border-radius:12px; padding:36px 40px; margin-bottom:24px; border:1px solid rgba(201,147,58,0.2); box-shadow:var(--shadow-deep); position:relative; overflow:hidden; }
+.dash-banner::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 100% 0%,rgba(139,32,32,0.35),transparent 60%); }
+.dash-cnt { position:relative; z-index:1; }
+.dash-hello { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.dash-name { font-family:'Playfair Display',serif; font-size:clamp(22px,3vw,36px); font-weight:700; color:var(--white); margin-bottom:10px; }
+.dash-motto { font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; color:rgba(232,185,106,0.8); }
+.dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+.dash-tile { background:var(--white); border-radius:10px; border:1px solid var(--stone); overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.dash-tile-head { padding:14px 22px; background:var(--parchment-dark); border-bottom:1px solid var(--stone); display:flex; align-items:center; gap:10px; }
+.dash-tile-head .ico { font-size:16px; }
+.dash-tile-head h4 { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--burgundy); }
+.dash-tile-body { padding:18px 22px; }
+.d-item { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid var(--stone); font-size:16px; color:var(--ink); line-height:1.5; }
+.d-item:last-child { border-bottom:none; }
+.d-item::before { content:'◆'; color:var(--gold); font-size:8px; margin-top:7px; flex-shrink:0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { padding:7px 14px; border-radius:4px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.5px; }
+.chip.dk { background:var(--ink); color:var(--gold-light); }
+.chip.ac { background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:var(--ink); }
+
+/* SYLLABUS */
+.syl-table { width:100%; border-collapse:collapse; background:var(--white); border-radius:10px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); border:1px solid var(--stone); margin-bottom:40px; }
+.syl-table thead tr { background:var(--ink); }
+.syl-table thead th { padding:18px 26px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); text-align:left; }
+.syl-table tbody tr { border-bottom:1px solid var(--stone); transition:background 0.2s; }
+.syl-table tbody tr:last-child { border-bottom:none; }
+.syl-table tbody tr:hover { background:var(--parchment-dark); }
+.syl-table tbody td { padding:16px 26px; font-size:17px; color:var(--ink); }
+.syl-table tbody td:first-child { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; color:var(--burgundy); }
+.exam-struct-lbl { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold-dim); margin-bottom:20px; margin-top:40px; display:flex; align-items:center; gap:12px; }
+.exam-struct-lbl::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--gold-dim),transparent); }
+.exam-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+.ecrd { background:var(--white); border:1px solid var(--stone); border-radius:8px; padding:20px 18px; text-align:center; transition:transform 0.25s,box-shadow 0.25s; }
+.ecrd:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+.ecrd.fin { background:var(--ink); border-color:rgba(201,147,58,0.3); }
+.ecrd .ec { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--burgundy); margin-bottom:8px; }
+.ecrd.fin .ec { color:var(--gold-light); }
+.ecrd .el { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--ash); line-height:1.5; }
+.ecrd.fin .el { color:rgba(255,255,255,0.5); }
+
+/* EXAMS */
+.exam-alert { background:var(--ink); border-radius:10px; padding:20px 28px; margin-bottom:32px; overflow:hidden; border:1px solid rgba(201,147,58,0.2); display:flex; align-items:center; gap:18px; }
+.alert-ico { font-size:22px; flex-shrink:0; }
+.at-wrap { flex:1; overflow:hidden; }
+.at-inner { display:flex; width:max-content; animation:scroll-ticker 16s linear infinite; }
+.at-inner span { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold-light); padding:0 48px; white-space:nowrap; }
+.etable-wrap { background:var(--white); border-radius:10px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); border:1px solid var(--stone); }
+.etable { width:100%; border-collapse:collapse; }
+.etable thead tr { background:var(--ink); }
+.etable thead th { padding:20px 28px; font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--gold-light); text-align:left; letter-spacing:0.5px; }
+.etable thead th:last-child { text-align:right; }
+.etable tbody tr { border-bottom:1px solid var(--stone); transition:background 0.2s; }
+.etable tbody tr:last-child { border-bottom:none; }
+.etable tbody tr:hover { background:#fdf7ef; }
+.etable tbody td { padding:18px 28px; font-size:18px; color:var(--ink); }
+.etable tbody td:first-child { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; color:var(--ink); }
+.date-chip { display:inline-flex; align-items:center; gap:8px; background:var(--parchment-dark); border:1px solid var(--stone); padding:6px 14px; border-radius:20px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; color:var(--burgundy); float:right; letter-spacing:0.5px; }
+
+/* FOOTER */
+footer { background:var(--ink); border-top:1px solid rgba(201,147,58,0.2); padding:28px 24px; text-align:center; }
+.foot-orn { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:14px; }
+.foot-ln { width:80px; height:1px; background:linear-gradient(90deg,transparent,rgba(201,147,58,0.4)); }
+.foot-ln.r { background:linear-gradient(90deg,rgba(201,147,58,0.4),transparent); }
+.foot-sym { color:var(--gold-dim); font-size:14px; }
+.foot-txt { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.3); }
+.foot-txt strong { color:rgba(201,147,58,0.6); }
+
+@media(max-width:640px){
+  .header-inner{padding:36px 20px 32px}
+  .page-wrap{padding:36px 16px 60px}
+  .hero-panel{padding:32px 24px}
+  .login-head,.login-body{padding-left:24px;padding-right:24px}
+  .about-featured{padding:24px}
+  .tl-left{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announcement-bar">
+  <div class="ticker-track">
+    <span>📢 ANNUAL EXAMINATIONS COMMENCE FROM 10 APRIL 2026 &nbsp;◆&nbsp; SA-II BEGINS APRIL 10, 2026 &nbsp;◆&nbsp; BEST WISHES TO ALL STUDENTS &nbsp;◆&nbsp; STUDY HARD & EXCEL &nbsp;◆&nbsp; ANNUAL EXAMINATIONS COMMENCE FROM 10 APRIL 2026 &nbsp;◆&nbsp; SA-II BEGINS APRIL 10, 2026 &nbsp;◆&nbsp; BEST WISHES TO ALL STUDENTS &nbsp;◆&nbsp; STUDY HARD & EXCEL</span>
+    <span>📢 ANNUAL EXAMINATIONS COMMENCE FROM 10 APRIL 2026 &nbsp;◆&nbsp; SA-II BEGINS APRIL 10, 2026 &nbsp;◆&nbsp; BEST WISHES TO ALL STUDENTS &nbsp;◆&nbsp; STUDY HARD & EXCEL &nbsp;◆&nbsp; ANNUAL EXAMINATIONS COMMENCE FROM 10 APRIL 2026 &nbsp;◆&nbsp; SA-II BEGINS APRIL 10, 2026 &nbsp;◆&nbsp; BEST WISHES TO ALL STUDENTS &nbsp;◆&nbsp; STUDY HARD & EXCEL</span>
+  </div>
+</div>
+
+<header>
+  <div class="header-rule"></div>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="crest-wrap"><span class="crest-symbol">✝</span></div>
+    <div class="school-name-main">Saint Thomas <em>English Medium</em><br>High School</div>
+    <div class="header-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond">◆ ◆ ◆</div>
+      <div class="ornament-line r"></div>
+    </div>
+    <div class="school-tagline">Established with Faith · Guided by Excellence · Inspired by Knowledge</div>
+    <div class="school-meta">Class 8th &nbsp;·&nbsp; Academic Year 2025 – 2026</div>
+  </div>
+  <div class="header-bottom-rule"></div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active" onclick="show('home',this);return false;"><span class="ni">⌂</span>Home</a>
+    <a href="#" onclick="show('highlights',this);return false;"><span class="ni">★</span>Highlights</a>
+    <a href="#" onclick="show('about',this);return false;"><span class="ni">◉</span>About School</a>
+    <a href="#" onclick="show('login',this);return false;"><span class="ni">◈</span>Student Login</a>
+    <a href="#" onclick="show('syllabus',this);return false;"><span class="ni">◎</span>Syllabus</a>
+    <a href="#" onclick="show('exams',this);return false;"><span class="ni">◇</span>Examinations</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="hero-panel">
+      <div class="hero-deco">✝</div>
+      <div class="hero-content">
+        <div class="eyebrow">Welcome</div>
+        <h2>Class 8th Academic Portal<br>2025 – 2026</h2>
+        <p>Your dedicated hub for academic resources, examination schedules, and important announcements. Stay informed, stay prepared, and pursue excellence with dedication.</p>
+        <div class="motto">"Let us Re-Vision Our Chapters"</div>
+      </div>
+    </div>
+    <div class="sec-header">
+      <div class="sec-eyebrow">School Houses</div>
+      <div class="sec-title">Class 8th <em>Vice Captains</em></div>
+      <div class="sec-subtitle">Representing our school with pride and honour — 2025–2026</div>
+      <div class="rule-gold"></div>
+    </div>
+    <div class="houses-grid">
+      <div class="house-tile g"><div class="tile-badge">🟡 Yellow House</div><div class="tile-names">Shaik Afnan<br>Pawar Akshita</div><div class="tile-role">Vice Captains · 2025–2026</div></div>
+      <div class="house-tile gr"><div class="tile-badge">🟢 Green House</div><div class="tile-names">Boddu Sathwik<br>Induri Stuthi</div><div class="tile-role">Vice Captains · 2025–2026</div></div>
+      <div class="house-tile bl"><div class="tile-badge">🔵 Blue House</div><div class="tile-names">Jadav Pruthvi Raj<br>Paidakula Nikhila</div><div class="tile-role">Vice Captains · 2025–2026</div></div>
+      <div class="house-tile re"><div class="tile-badge">🔴 Red House</div><div class="tile-names">Moora Meghnath<br>Kumbhaji Pranavi</div><div class="tile-role">Vice Captains · 2025–2026</div></div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div id="highlights" class="section">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Academic Year 2025–2026</div>
+      <div class="sec-title">Highlights <em>of the Year</em></div>
+      <div class="sec-subtitle">Key milestones, events, and memorable moments</div>
+      <div class="rule-gold"></div>
+    </div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">12 Jun 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">🎒 School Re-Opened</div><div class="tl-desc">Commencement of Academic Year 2025–2026</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">Jul–Aug 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">📣 Students Council Announcement</div><div class="tl-desc">New student leadership team elected for 2025–26</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">15 Aug 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">🇮🇳 Independence Day Celebrations</div><div class="tl-desc">Patriotic programmes and flag hoisting ceremony</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">Oct 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">📝 Mid Annual Examinations (SA–I)</div><div class="tl-desc">Semester 1 examination for all classes</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">14 Dec 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">🎂 Fr. Jithin Joseph's Birthday</div><div class="tl-desc">Special celebration honouring our beloved correspondent</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">Dec 2025</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">🏆 Annual Sports Meet — LUMINA</div><div class="tl-desc">Inter-house competitions and athletic championship</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">21 Jan 2026</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-right"><div class="tl-event">🎨 The Spectrum — Cultural Extravaganza</div><div class="tl-desc">Annual cultural fest celebrating arts, music and talent</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-date">28 Feb 2026</div></div><div class="tl-dot-col"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-event">🔬 National Science Day</div><div class="tl-desc">Science exhibitions, projects and demonstrations</div></div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Our Institution</div>
+      <div class="sec-title">About <em>the School</em></div>
+      <div class="sec-subtitle">Serving the community with faith and academic excellence since 2008</div>
+      <div class="rule-gold"></div>
+    </div>
+    <div class="about-layout">
+      <div class="about-featured">
+        <div class="feat-icon">✝</div>
+        <div class="feat-text">
+          <h4>Saint Thomas English Medium High School</h4>
+          <p>Nestled in Pochera, Boath, our school has been a beacon of quality education since its establishment in 2008, under the loving administration of the Diocese of Adilabad.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-head"><span class="ico">🏛️</span><h3>Institution Details</h3></div>
+        <div class="about-card-body">
+          <div class="arow"><div class="arow-lbl">Location</div><div class="arow-val">Pochera, Boath – 504 304</div></div>
+          <div class="arow"><div class="arow-lbl">Established</div><div class="arow-val">12 June 2008</div></div>
+          <div class="arow"><div class="arow-lbl">Diocese</div><div class="arow-val">Diocese of Adilabad</div></div>
+          <div class="arow"><div class="arow-lbl">Classes</div><div class="arow-val">Kindergarten to Class 10</div></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-head"><span class="ico">👩‍💼</span><h3>Leadership</h3></div>
+        <div class="about-card-body">
+          <div class="arow"><div class="arow-lbl">Principal</div><div class="arow-val">Sister Smitha<br><small style="color:var(--ash);font-size:14px">A Nun from Kerala</small></div></div>
+          <div class="arow"><div class="arow-lbl">Vice Principal</div><div class="arow-val">Fr. Deepak Pavotholil</div></div>
+          <div class="arow"><div class="arow-lbl">Correspondent</div><div class="arow-val">Fr. Jithin Joseph</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login" class="section">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Secure Portal</div>
+      <div class="sec-title">Student <em>Login</em></div>
+      <div class="sec-subtitle">Access your personalised academic dashboard</div>
+      <div class="rule-gold"></div>
+    </div>
+    <div class="login-outer">
+      <div class="login-card">
+        <div class="login-head">
+          <div class="crest">✝</div>
+          <h3>Student Access Portal</h3>
+          <p>Class 8th · 2025–2026</p>
+        </div>
+        <div class="login-body">
+          <div class="fgrp">
+            <label>Select Your Section</label>
+            <select id="secSel" onchange="loadNames()">
+              <option value="">— Choose Section —</option>
+              <option value="newton">Newton</option>
+              <option value="einstein">Einstein</option>
+            </select>
+          </div>
+          <div class="fgrp">
+            <label>Select Your Name</label>
+            <select id="nmSel"><option value="">— Select Section First —</option></select>
+          </div>
+          <button class="btn-login" onclick="doLogin()">Proceed to Dashboard</button>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard" id="dash">
+      <div class="dash-banner">
+        <div class="dash-banner::before"></div>
+        <div class="dash-cnt">
+          <div class="dash-hello">Welcome Back</div>
+          <div class="dash-name">Good to see you, <span id="dName"></span> 👋</div>
+          <div class="dash-motto">"Let us Re-Vision Our Chapters — Examinations on 10 April 2026"</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-tile">
+          <div class="dash-tile-head"><span class="ico">📖</span><h4>Pending Syllabus</h4></div>
+          <div class="dash-tile-body">
+            <div class="d-item">Mathematics — 4–5 Chapters Pending</div>
+            <div class="d-item">Physics — Very Little Topics Remaining</div>
+            <div class="d-item">Biology — 1 Final Chapter Pending</div>
+          </div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-head"><span class="ico">🗓️</span><h4>Daily Routine — Strengthening Course</h4></div>
+          <div class="dash-tile-body">
+            <div class="chips">
+              <div class="chip dk">Shailaja Madam</div>
+              <div class="chip dk">Prasad Sir</div>
+              <div class="chip ac">🍎 Snack Break</div>
+              <div class="chip dk">Sister Smitha</div>
+              <div class="chip dk">Fr. Deepak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYLLABUS -->
+  <div id="syllabus" class="section">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Academic Curriculum</div>
+      <div class="sec-title">Class 8th <em>Syllabus</em></div>
+      <div class="sec-subtitle">Telangana Board (SCERT) · Academic Year 2025–2026</div>
+      <div class="rule-gold"></div>
+    </div>
+    <table class="syl-table">
+      <thead><tr><th>Subject</th><th>Curriculum Board</th><th>Academic Year</th></tr></thead>
+      <tbody>
+        <tr><td>Hindi</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>Telugu</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>English</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>Mathematics</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>Biology</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>Physics</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+        <tr><td>Social Studies</td><td>Telangana Board — SCERT</td><td>2025 – 2026</td></tr>
+      </tbody>
+    </table>
+    <div class="exam-struct-lbl">Examination Structure</div>
+    <div class="exam-cards">
+      <div class="ecrd"><div class="ec">FA–1</div><div class="el">First Half<br>Semester 1</div></div>
+      <div class="ecrd"><div class="ec">FA–2</div><div class="el">Second Half<br>Semester 1</div></div>
+      <div class="ecrd"><div class="ec">SA–1</div><div class="el">Semester 1<br>Examination</div></div>
+      <div class="ecrd"><div class="ec">FA–3</div><div class="el">First Half<br>Semester 2</div></div>
+      <div class="ecrd"><div class="ec">FA–4</div><div class="el">Second Half<br>Semester 2</div></div>
+      <div class="ecrd fin"><div class="ec">SA–2</div><div class="el">Final Annual<br>Examination</div></div>
+    </div>
+  </div>
+
+  <!-- EXAMS -->
+  <div id="exams" class="section">
+    <div class="sec-header">
+      <div class="sec-eyebrow">SA–II · Annual Examination</div>
+      <div class="sec-title">Upcoming <em>Examinations</em></div>
+      <div class="sec-subtitle">Time Table — Class 8th · Academic Year 2025–2026</div>
+      <div class="rule-gold"></div>
+    </div>
+    <div class="exam-alert">
+      <div class="alert-ico">📢</div>
+      <div class="at-wrap">
+        <div class="at-inner">
+          <span>SA–2 EXAMINATIONS COMMENCE FROM APRIL 10, 2026 &nbsp;◆&nbsp; STUDY WELL &nbsp;◆&nbsp; ALL THE VERY BEST &nbsp;◆&nbsp; SA–2 EXAMINATIONS COMMENCE FROM APRIL 10, 2026 &nbsp;◆&nbsp; STUDY WELL &nbsp;◆&nbsp; ALL THE VERY BEST</span>
+          <span>SA–2 EXAMINATIONS COMMENCE FROM APRIL 10, 2026 &nbsp;◆&nbsp; STUDY WELL &nbsp;◆&nbsp; ALL THE VERY BEST &nbsp;◆&nbsp; SA–2 EXAMINATIONS COMMENCE FROM APRIL 10, 2026 &nbsp;◆&nbsp; STUDY WELL &nbsp;◆&nbsp; ALL THE VERY BEST</span>
+        </div>
+      </div>
+    </div>
+    <div class="etable-wrap">
+      <table class="etable">
+        <thead><tr><th>Subject</th><th>Examination Date</th></tr></thead>
+        <tbody>
+          <tr><td>Telugu</td><td><span class="date-chip">📅 10 April 2026</span></td></tr>
+          <tr><td>Hindi</td><td><span class="date-chip">📅 11 April 2026</span></td></tr>
+          <tr><td>English</td><td><span class="date-chip">📅 15 April 2026</span></td></tr>
+          <tr><td>Mathematics</td><td><span class="date-chip">📅 16 April 2026</span></td></tr>
+          <tr><td>Physics</td><td><span class="date-chip">📅 17 April 2026</span></td></tr>
+          <tr><td>Biology</td><td><span class="date-chip">📅 18 April 2026</span></td></tr>
+          <tr><td>Social Studies</td><td><span class="date-chip">📅 20 April 2026</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="foot-orn">
+    <div class="foot-ln"></div>
+    <div class="foot-sym">✝</div>
+    <div class="foot-ln r"></div>
+  </div>
+  <div class="foot-txt"><strong>Saint Thomas English Medium High School</strong> &nbsp;·&nbsp; All Rights Reserved &nbsp;·&nbsp; © 2026 STEMHS</div>
+</footer>
+
+<script>
+const newton = ["Arhaan","Pratigna","Aryan","Zoya","Pruthvi Raj","Akshita","Abhilash","Divya","Anusrujan","Nikhila","Abbu Bakar","Varshini","Prathap","Sharanya","Muzzafar Ali","Pragna","Vamshi","Nethra","Prashant","Akshara","Kanisq","Anurika","Aqeef","Srinidhi","Meghnath","Sahithya"];
+const einstein = ["Rohan","Maseera","Akhil","Akshara","Sathwik","Prathiksha","Affef","Pranavi","Nipun","Mavya Sri","Aqeeb","Harsha","Faizan","Avanthika","Faraz","Sonakshi","Rayan","Sthuthi","Chetan","Hrida Shree","Afnan","Samigna","Parth Dinesh","Srinidhi","Sajjad"];
+
+function loadNames(){
+  const s=document.getElementById('secSel').value;
+  const n=document.getElementById('nmSel');
+  n.innerHTML='<option value="">— Select Your Name —</option>';
+  (s==='newton'?newton:s==='einstein'?einstein:[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;n.appendChild(o);});
+  if(!s)n.innerHTML='<option value="">— Select Section First —</option>';
+}
+
+function doLogin(){
+  const name=document.getElementById('nmSel').value;
+  if(!name){alert('Please select your name to continue.');return;}
+  document.getElementById('dName').textContent=name;
+  const d=document.getElementById('dash');
+  d.classList.add('show');
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  if(id!=='login')document.getElementById('dash').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
